@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Burger Stahlbau – Preisrechner</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f2f2f2;
+      padding: 20px;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .result {
+      margin-top: 25px;
+      font-size: 1.4em;
+      font-weight: bold;
+      text-align: center;
+    }
+    .btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background-color: #004080;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    .btn:hover {
+      background-color: #0055aa;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Burger Stahlbau – Preisrechner</h1>
+    <form id="preisForm">
+      <label for="profil">Trägerprofil</label>
+      <input type="text" id="profil" placeholder="z. B. HEB 160" />
+
+      <label for="gewicht">Gesamtgewicht (in Tonnen)</label>
+      <input type="number" id="gewicht" step="0.1" min="0" />
+
+      <label for="monate">Vorhaltedauer (in Monaten)</label>
+      <input type="number" id="monate" min="0" value="1" />
+
+      <label for="transporte">Anzahl Transporte</label>
+      <input type="number" id="transporte" min="0" value="1" />
+
+      <button type="button" class="btn" onclick="berechnePreis()">Preis berechnen</button>
+    </form>
+
+    <div class="result" id="ergebnis"></div>
+  </div>
+
+  <script>
+    function berechnePreis() {
+      const gewicht = parseFloat(document.getElementById("gewicht").value) || 0;
+      const monate = parseInt(document.getElementById("monate").value) || 0;
+      const transporte = parseInt(document.getElementById("transporte").value) || 0;
+
+      const einbau = 760;
+      const ausbau = 230;
+      const miete = 29 * monate;
+      const bereitstellung = 15;
+      const transport = 49 * transporte;
+
+      const preisProTonne = einbau + ausbau + miete + bereitstellung + transport;
+      document.getElementById("ergebnis").innerText = `Preis pro Tonne: ${preisProTonne.toFixed(2)} CHF`;
+    }
+  </script>
+</body>
+</html>
